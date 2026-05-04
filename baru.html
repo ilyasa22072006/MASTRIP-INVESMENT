@@ -1,0 +1,841 @@
+<!-- ============================================================================ -->
+<!-- 📄 FILE: index.html - STRUKTUR HALAMAN MASTRIP INVESTMENT -->
+<!-- ============================================================================ -->
+
+<!-- BARIS 1: Deklarasi DOCTYPE HTML5 -->
+<!-- ARTI: Memberitahu browser ini adalah dokumen HTML5 modern -->
+<!-- EFEK: Browser masuk "standards mode" → render konsisten di semua browser -->
+<!DOCTYPE html>
+
+<!-- BARIS 2: Pembuka tag root HTML -->
+<!-- lang="id": Set bahasa default ke Indonesia -->
+<!-- EFEK: SEO lebih baik untuk pencarian lokal, screen reader baca dengan aksen Indonesia -->
+<html lang="id">
+
+<!-- BARIS 3: Pembuka section HEAD (metadata, tidak tampil visual di halaman) -->
+<head>
+
+    <!-- BARIS 4: Meta charset UTF-8 -->
+    <!-- ARTI: Encoding karakter universal yang mendukung semua bahasa & emoji -->
+    <!-- EFEK: Teks tidak jadi simbol aneh (), emoji 💎 muncul sempurna -->
+    <meta charset="UTF-8">
+
+    <!-- BARIS 5: Meta viewport untuk responsive design -->
+    <!-- width=device-width: Lebar halaman mengikuti lebar layar device -->
+    <!-- initial-scale=1.0: Zoom awal 100%, tidak auto-zoom in/out -->
+    <!-- EFEK: Website tampil rapi di HP, tablet, & desktop tanpa perlu scroll horizontal -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- BARIS 6: Judul halaman -->
+    <!-- ARTI: Teks yang muncul di tab browser & hasil pencarian Google -->
+    <!-- EFEK: User tahu ini website "MASTRIP Investment" sebelum halaman load penuh -->
+    <title>💎 MASTRIP Investment 💎</title>
+
+    <!-- BARIS 7-8: Load Google Fonts eksternal -->
+    <!-- Playfair Display: font serif elegan untuk judul (wght@700 = bold) -->
+    <!-- Poppins: font sans-serif modern untuk body text (400/600/700) -->
+    <!-- EFEK: Tampilan teks premium & mudah dibaca, konsisten di semua device -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- BARIS 9-10: Load Font Awesome untuk icon -->
+    <!-- CDN: Library icon dari server eksternal, tidak perlu download file -->
+    <!-- fas fa-* = font awesome solid icons (garis tebal) -->
+    <!-- EFEK: Bisa pakai icon mobil 🚗, rumah 🏠, dll tanpa gambar PNG/JPG -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- BARIS 11: Load file CSS eksternal "baru.css" -->
+    <!-- rel="stylesheet": Hubungan file sebagai stylesheet CSS -->
+    <!-- href="baru.css": Path file CSS (harus satu folder dengan HTML) -->
+    <!-- EFEK: Semua styling (warna, layout, animasi) diterapkan ke halaman ini -->
+    <link rel="stylesheet" href="baru.css">
+
+<!-- BARIS 12: Penutup tag </head> -->
+</head>
+
+<!-- BARIS 13: Pembuka tag <body> (konten yang dilihat & diinteraksi user) -->
+<body>
+
+    <!-- ======================================================================== -->
+    <!-- 🚀 SECTION 1: SPLASH SCREEN (Loading Awal) -->
+    <!-- ======================================================================== -->
+
+    <!-- BARIS 14: Container splash screen -->
+    <!-- id="splash": Untuk akses via JavaScript (hide/show) -->
+    <!-- class="splash": Untuk styling via CSS (latar gelap, center content) -->
+    <!-- EFEK: Layar pembuka dengan animasi loading sebelum masuk aplikasi -->
+    <div id="splash" class="splash">
+
+        <!-- BARIS 15: Gambar logo dengan fallback onerror -->
+        <!-- src="logo.png": Path gambar logo lokal -->
+        <!-- alt="...": Teks alternatif jika gambar gagal load (aksesibilitas) -->
+        <!-- onerror="...": Jika gambar error, ganti dengan placeholder online -->
+        <!-- EFEK: Logo tetap muncul walau file lokal hilang → UX tidak broken -->
+        <img src="logo.png" alt="MASTRIP Logo" onerror="this.src='https://via.placeholder.com/150x150/121828/d4af37?text=💎'">
+
+        <!-- BARIS 16: Judul brand besar di splash screen -->
+        <!-- EFEK: Teks "MASTRIP" muncul dengan font besar & warna emas → branding kuat -->
+        <h1>MASTRIP</h1>
+
+        <!-- BARIS 17: Container progress bar loading -->
+        <!-- EFEK: Wadah garis horizontal untuk animasi loading -->
+        <div class="bar">
+
+            <!-- BARIS 18: Bar yang akan diisi (lebar 0% → 100% via JS) -->
+            <!-- id="barFill": Untuk manipulasi lebar via JavaScript -->
+            <!-- EFEK: Animasi garis emas mengisi dari kiri ke kanan → feedback "sedang memuat" -->
+            <div class="bar-fill" id="barFill"></div>
+
+        <!-- BARIS 19: Penutup div .bar -->
+        </div>
+
+    <!-- BARIS 20: Penutup div #splash -->
+    </div>
+
+    <!-- ======================================================================== -->
+    <!-- 🏠 SECTION 2: LANDING PAGE (Halaman Depan) -->
+    <!-- ======================================================================== -->
+
+    <!-- BARIS 21: Container landing page -->
+    <!-- id="landing": Untuk akses via JS (toggle hide/show) -->
+    <!-- class="landing hidden": Styling CSS + default disembunyikan class "hidden" -->
+    <!-- EFEK: Halaman welcome yang muncul setelah splash screen selesai -->
+    <main id="landing" class="landing hidden">
+
+        <!-- BARIS 22: Logo kecil di landing page (dengan fallback sama seperti atas) -->
+        <!-- EFEK: Identitas visual brand di halaman pembuka -->
+        <img src="logo.png" alt="Logo" onerror="this.src='https://via.placeholder.com/80x80/121828/d4af37?text=💎'">
+
+        <!-- BARIS 23: Judul brand utama -->
+        <!-- EFEK: Teks "MASTRIP" besar & menonjol → fokus visual pertama user -->
+        <h1>MASTRIP</h1>
+
+        <!-- BARIS 24: Deskripsi platform (paragraf penjelasan) -->
+        <!-- EFEK: User langsung paham: ini platform investasi aset premium dengan teknologi canggih -->
+        <p>Platform investasi aset premium — Mobil, Properti, Emas, dan Bisnis Produktif dengan teknologi canggih dan pendekatan bijak.</p>
+
+        <!-- BARIS 25: Container statistik (flexbox 3 kolom) -->
+        <!-- EFEK: 3 box statistik sejajar horizontal → bangun kepercayaan dengan angka konkret -->
+        <div class="stats">
+
+            <!-- BARIS 26-29: Box statistik 1 -->
+            <!-- <strong>: Angka tebal untuk penekanan visual -->
+            <!-- <span>: Label penjelasan dengan warna lebih lembut -->
+            <!-- EFEK: User lihat "10+ Aset Tersedia" → variasi investasi banyak -->
+            <div class="stat">
+                <strong>10+</strong>
+                <span>Aset Tersedia</span>
+            </div>
+
+            <!-- BARIS 30-33: Box statistik 2 -->
+            <!-- EFEK: "Rp 2.5+ T Total Investasi" → skala platform besar & terpercaya -->
+            <div class="stat">
+                <strong>Rp 2.5 + T</strong>
+                <span>Total Investasi</span>
+            </div>
+
+            <!-- BARIS 34-37: Box statistik 3 -->
+            <!-- EFEK: "99.9% Klien Puas" → social proof untuk meyakinkan user baru -->
+            <div class="stat">
+                <strong>99.9%</strong>
+                <span>Klien Puas</span>
+            </div>
+
+        <!-- BARIS 38: Penutup div .stats -->
+        </div>
+
+        <!-- BARIS 39-41: Tombol utama masuk ke aplikasi -->
+        <!-- class="btn": Styling tombol dari CSS (emas, rounded, hover effect) -->
+        <!-- onclick="masukAplikasi()": Saat diklik, panggil fungsi JS untuk hide landing & show dashboard -->
+        <!-- EFEK: Tombol CTA (Call-to-Action) jelas → user klik untuk mulai berinvestasi -->
+        <button class="btn" onclick="masukAplikasi()">
+            Masuk ke Dashboard →
+        </button>
+
+    <!-- BARIS 42: Penutup main#landing -->
+    </main>
+
+    <!-- ======================================================================== -->
+    <!-- 📱 SECTION 3: APLIKASI UTAMA (Dashboard) -->
+    <!-- ======================================================================== -->
+
+    <!-- BARIS 43: Container utama aplikasi (default hidden) -->
+    <!-- class="hidden": Tidak tampil sampai JS mengubahnya -->
+    <!-- EFEK: Dashboard investasi yang muncul setelah user klik "Masuk" -->
+    <div id="aplikasi" class="hidden">
+
+        <!-- -------------------------------------------------------------------- -->
+        <!-- 🧭 SUB-SECTION: NAVBAR ATAS -->
+        <!-- -------------------------------------------------------------------- -->
+
+        <!-- BARIS 44: Elemen navigasi semantik -->
+        <!-- <nav>: Tag HTML khusus untuk navigasi (SEO & aksesibilitas lebih baik) -->
+        <!-- class="navbar": Styling CSS (latar gelap, flexbox, padding) -->
+        <!-- EFEK: Bar navigasi tetap di atas layar saat scroll -->
+        <nav class="navbar">
+
+            <!-- BARIS 45: Brand/logo kiri navbar (bisa diklik) -->
+            <!-- onclick="tampilkanSemua()": Klik logo = reset filter ke "Semua Aset" -->
+            <!-- EFEK: Navigasi intuitif — klik logo = kembali ke halaman utama produk -->
+            <div class="brand" onclick="tampilkanSemua()">
+
+                <!-- BARIS 46: Gambar logo kecil navbar -->
+                <!-- EFEK: Identitas brand konsisten di setiap halaman -->
+                <img src="logo.png" alt="Logo" onerror="this.src='https://via.placeholder.com/35x35/121828/d4af37?text=💎'">
+
+                <!-- BARIS 47: Teks brand -->
+                <!-- EFEK: Teks "MASTRIP" di sebelah logo → branding kuat -->
+                <span>MASTRIP</span>
+
+            <!-- BARIS 48: Penutup div .brand -->
+            </div>
+
+            <!-- BARIS 49-51: Tombol hamburger menu (kanan navbar) -->
+            <!-- onclick="bukaMenu()": Klik = buka sidebar menu -->
+            <!-- <i class="fas fa-bars">: Icon tiga garis dari Font Awesome -->
+            <!-- EFEK: Tombol menu mobile-friendly → klik untuk buka filter kategori -->
+            <button class="menu-btn" onclick="bukaMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+
+        <!-- BARIS 52: Penutup nav.navbar -->
+        </nav>
+
+        <!-- -------------------------------------------------------------------- -->
+        <!-- 📋 SUB-SECTION: MENU SAMPING (SIDEBAR) -->
+        <!-- -------------------------------------------------------------------- -->
+
+        <!-- BARIS 53: Overlay gelap di belakang menu -->
+        <!-- id="overlay": Untuk akses JS toggle class "active" -->
+        <!-- onclick="tutupMenu()": Klik overlay = tutup menu (UX intuitif) -->
+        <!-- EFEK: Latar semi-transparan yang muncul saat menu terbuka → fokus ke menu, klik luar = tutup -->
+        <div class="menu-overlay" id="overlay" onclick="tutupMenu()"></div>
+
+        <!-- BARIS 54: Container menu sidebar (slide dari kanan) -->
+        <!-- id="menu": Untuk akses JS toggle class "active" -->
+        <!-- EFEK: Panel menu yang meluncur dari kanan saat tombol hamburger diklik -->
+        <div class="menu" id="menu">
+
+            <!-- BARIS 55: Header menu (judul + tombol close) -->
+            <!-- EFEK: Judul kategori di kiri, tombol X di kanan → navigasi jelas -->
+            <div class="menu-header">
+                <strong>Kategori Investasi</strong>
+                <button onclick="tutupMenu()">✕</button>
+            </div>
+
+            <!-- BARIS 56-73: Item-item menu kategori -->
+            <!-- Pola: class="menu-item", onclick="filterProduk('kategori', this)" -->
+            <!-- 'this' = referensi elemen yang diklik, untuk highlight active -->
+
+            <!-- BARIS 56-58: Menu "Semua Aset" (default active) -->
+            <!-- class="active": Styling CSS untuk item yang sedang dipilih -->
+            <!-- onclick="filterProduk('semua', this)": Filter tampilkan semua produk -->
+            <!-- EFEK: Item menu dengan icon grid → klik = tampilkan semua aset -->
+            <div class="menu-item active" onclick="filterProduk('semua', this)">
+                <i class="fas fa-th-large"></i>
+                Semua Aset
+            </div>
+
+            <!-- BARIS 59-61: Menu "Kendaraan" -->
+            <!-- onclick="filterProduk('kendaraan', this)": Filter hanya produk kendaraan -->
+            <!-- EFEK: Icon mobil + teks "Kendaraan" → klik = tampilkan mobil/motor saja -->
+            <div class="menu-item" onclick="filterProduk('kendaraan', this)">
+                <i class="fas fa-car"></i>
+                Kendaraan
+            </div>
+
+            <!-- BARIS 62-64: Menu "Properti" -->
+            <!-- EFEK: Icon rumah → klik = tampilkan properti/vila saja -->
+            <div class="menu-item" onclick="filterProduk('properti', this)">
+                <i class="fas fa-home"></i>
+                Properti
+            </div>
+
+            <!-- BARIS 65-67: Menu "Emas" (disebut "God Money") -->
+            <!-- EFEK: Icon permata + nama unik "God Money" → branding eksklusif untuk kategori emas -->
+            <div class="menu-item" onclick="filterProduk('emas', this)">
+                <i class="fas fa-gem"></i>
+                God Money
+            </div>
+
+            <!-- BARIS 68-70: Menu "Koleksi" -->
+            <!-- EFEK: Icon botol anggur → klik = tampilkan barang koleksi (wine, jam, dll) -->
+            <div class="menu-item" onclick="filterProduk('koleksi', this)">
+                <i class="fas fa-wine-bottle"></i>
+                Koleksi
+            </div>
+
+            <!-- BARIS 71-73: Menu "Bisnis Produktif" -->
+            <!-- EFEK: Icon pabrik → klik = tampilkan investasi bisnis (solar farm, dll) -->
+            <div class="menu-item" onclick="filterProduk('produktif', this)">
+                <i class="fas fa-industry"></i>
+                Bisnis Produktif
+            </div>
+
+        <!-- BARIS 74: Penutup div .menu -->
+        </div>
+
+        <!-- -------------------------------------------------------------------- -->
+        <!-- 📦 SUB-SECTION: KONTEN UTAMA (GRID PRODUK) -->
+        <!-- -------------------------------------------------------------------- -->
+
+        <!-- BARIS 75: Wrapper konten utama dengan padding & max-width -->
+        <!-- class="content": Styling CSS (center, max-width 1200px, padding) -->
+        <!-- EFEK: Konten produk rapi di tengah layar, tidak melebar tak terbatas -->
+        <main class="content">
+
+            <!-- BARIS 76: Header halaman (judul + counter produk) -->
+            <!-- EFEK: Judul section + jumlah produk → user tahu konteks & skala data -->
+            <div class="page-header">
+                <!-- id="judulHalaman": Untuk update teks via JS saat filter berubah -->
+                <h2 id="judulHalaman">✨ Semua Aset</h2>
+                <!-- id="jumlahProduk": Untuk update counter via JS -->
+                <span id="jumlahProduk">produk terbatas</span>
+            </div>
+
+            <!-- BARIS 77: Container grid produk -->
+            <!-- class="grid": CSS Grid layout (auto-fit columns) -->
+            <!-- id="gridProduk": Untuk akses JS jika perlu manipulasi -->
+            <!-- EFEK: Kartu produk tersusun rapi dalam grid responsif (1-4 kolom tergantung layar) -->
+            <div class="grid" id="gridProduk">
+
+                <!-- ============================================================ -->
+                <!-- 🚗 PRODUK 1: Mercedes-Benz G-Class -->
+                <!-- ============================================================ -->
+
+                <!-- BARIS 78: Kartu produk dengan data-kategori untuk filter -->
+                <!-- class="card fade-in": Styling CSS + animasi muncul -->
+                <!-- data-kategori="kendaraan": Atribut data untuk JS filter -->
+                <!-- EFEK: Kartu produk dengan hover effect, animasi fade-in saat load -->
+                <div class="card fade-in" data-kategori="kendaraan">
+
+                    <!-- BARIS 79: Badge "Baru" (label status produk) -->
+                    <!-- class="badge baru": Styling CSS (latar hijau, teks putih) -->
+                    <!-- EFEK: Label kecil di pojok kartu → tarik perhatian ke produk baru -->
+                    <span class="badge baru">Baru</span>
+
+                    <!-- BARIS 80: Gambar produk -->
+                    <!-- src="invest.4.jpg": Path gambar lokal -->
+                    <!-- alt="...": Teks alternatif untuk aksesibilitas & SEO -->
+                    <!-- class="card-img": Styling ukuran & object-fit: cover -->
+                    <!-- EFEK: Gambar produk rapi, tinggi seragam, tidak gepeng -->
+                    <img src="invest.4.jpg" alt="Mercedes G-Class" class="card-img">
+
+                    <!-- BARIS 81: Wrapper konten teks & tombol -->
+                    <!-- class="card-body": Padding & spacing untuk konten dalam kartu -->
+                    <!-- EFEK: Teks & tombol tertata rapi di bawah gambar -->
+                    <div class="card-body">
+
+                        <!-- BARIS 82: Label kategori kecil -->
+                        <!-- class="card-kategori": Styling CSS (font kecil, abu, uppercase) -->
+                        <!-- EFEK: User langsung tahu kategori produk tanpa baca judul -->
+                        <div class="card-kategori">Kendaraan</div>
+
+                        <!-- BARIS 83: Judul produk (heading level 3) -->
+                        <!-- EFEK: Judul produk tebal & jelas → fokus visual utama dalam kartu -->
+                        <h3>Mercedes-Benz G-Class</h3>
+
+                        <!-- BARIS 84: Deskripsi singkat produk -->
+                        <!-- class="card-desc": Styling CSS (font kecil, abu, line-height lega) -->
+                        <!-- EFEK: Deskripsi 1-2 baris → user cepat paham value produk -->
+                        <p class="card-desc">SUV ikonik dengan mesin 4.0L V8 biturbo dan interior premium.</p>
+
+                        <!-- BARIS 85: Info ROI (Return on Investment) -->
+                        <!-- class="card-roi": Styling CSS (warna hijau, bold) -->
+                        <!-- EFEK: Angka ROI hijau → sinyal positif "investasi menguntungkan" -->
+                        <div class="card-roi">📈 ROI +12%/tahun</div>
+
+                        <!-- BARIS 86: Harga produk (styling emas, font besar) -->
+                        <!-- class="harga": Styling CSS (emas, font serif, ukuran besar) -->
+                        <!-- EFEK: Harga menonjol dengan warna emas → kesan premium & penting -->
+                        <div class="harga">Rp 7.500.000.000</div>
+
+                        <!-- BARIS 87-89: Tombol investasi -->
+                        <!-- onclick="bukaForm('Nama', hargaAngka)": -->
+                        <!-- - Nama produk sebagai string -->
+                        <!-- - Harga sebagai angka murni (tanpa titik/koma) untuk kalkulasi JS -->
+                        <!-- Fungsi JS akan simpan ke variabel global & buka modal form -->
+                        <!-- EFEK: Tombol CTA jelas → klik = mulai proses investasi -->
+                        <button class="btn-invest" onclick="bukaForm('Mercedes-Benz G-Class', 7500000000)">
+                            💰 Investasikan Sekarang
+                        </button>
+
+                    <!-- BARIS 90: Penutup div .card-body -->
+                    </div>
+
+                <!-- BARIS 91: Penutup div .card -->
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- 🏠 PRODUK 2: Villa Bali Premium -->
+                <!-- ============================================================ -->
+                <div class="card fade-in" data-kategori="properti">
+                    <span class="badge terbatas">Terbatas</span>
+                    <img src="propet.bali.1.png" alt="Villa Bali" class="card-img">
+                    <div class="card-body">
+                        <div class="card-kategori">Properti</div>
+                        <h3>Villa Bali Premium</h3>
+                        <p class="card-desc">Vila mewah tepi pantai dengan private pool dan view sunset.</p>
+                        <div class="card-roi">📈 ROI +8%/tahun</div>
+                        <div class="harga">Rp 5.200.000.000</div>
+                        <button class="btn-invest" onclick="bukaForm('Villa Bali Premium', 5200000000)">
+                            💰 Investasikan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- 💎 PRODUK 3: Perak Batangan 100g -->
+                <!-- ============================================================ -->
+                <div class="card fade-in" data-kategori="emas">
+                     <span class="badge baru">Baru</span>
+                    <img src="silver.1.jpg" alt="Perak Batangan (Minted Bars) 100g" class="card-img">
+                    <div class="card-body">
+                        <div class="card-kategori">New</div> <!-- ⚠️ Sebaiknya "Emas" agar konsisten -->
+                        <h3>Perak Batangan (Minted Bars) 100g</h3>
+                        <p class="card-desc">Batangan emas Antam bersertifikat LBMA, kemurnian 999.9.</p>
+                        <div class="card-roi">📈 ROI 139%-167%</div>
+                        <div class="harga">± Rp73.000.000 - Rp74.000.000</div>
+                        <!-- ⚠️ BUG: Harga di fungsi (125 juta) ≠ harga di teks (73-74 juta) -->
+                        <button class="btn-invest" onclick="bukaForm('Perak Batangan (Minted Bars) 100g', 125000000)">
+                            💰 Investasikan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- 🏎️ PRODUK 4: Porsche 911 GT3 RS -->
+                <!-- ============================================================ -->
+                <div class="card fade-in" data-kategori="kendaraan">
+                    <span class="badge baru">Baru</span>
+                    <img src="invest.1.jpg" alt="Porsche 911 GT3 RS (Generasi 992)" class="card-img">
+                    <div class="card-body">
+                        <div class="card-kategori">Kendaraan</div>
+                        <h3>Porsche 911 GT3 RS (Generasi 992)</h3>
+                        <p class="card-desc">Mobil balap yang legal di jalan raya. Menggunakan mesin naturally aspirated 4.0L flat-six yang memekik hingga 9.000 rpm.</p>
+                        <div class="card-roi">📈 ROI +12%/tahun</div>
+                        <div class="harga">Rp 9.800.000.000</div>
+                        <!-- ⚠️ BUG: Harga di fungsi (7.5M) ≠ harga di teks (9.8M) -->
+                        <button class="btn-invest" onclick="bukaForm('Porsche 911 GT3 RS (Generasi 992)', 7500000000)">
+                            💰 Investasikan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- 🏙️ PRODUK 5: Penthouse Jakarta -->
+                <!-- ============================================================ -->
+                <div class="card fade-in" data-kategori="properti">
+                    <span class="badge hot">🔥 Hot</span> <!-- Badge gradient emas -->
+                    <img src="propert.jkt.1.jpeg" alt="Penthouse Jakarta" class="card-img">
+                    <div class="card-body">
+                        <div class="card-kategori">Properti</div>
+                        <h3>Penthouse Jakarta</h3>
+                        <p class="card-desc">Unit tertinggi dengan panorama kota skyline yang memukau.</p>
+                        <div class="card-roi">📈 ROI +9%/tahun</div>
+                        <div class="harga">Rp 15.000.000.000</div>
+                        <button class="btn-invest" onclick="bukaForm('Penthouse Jakarta', 15000000000)">
+                            💰 Investasikan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- 🏁 PRODUK 6: McLaren 650S Le Mans -->
+                <!-- ============================================================ -->
+                <div class="card fade-in" data-kategori="kendaraan">
+                    <span class="badge hot">🔥 Hot</span>
+                    <img src="invest.3.jpg" alt="McLaren 650S Le Mans" class="card-img">
+                    <div class="card-body">
+                        <div class="card-kategori">Kendaraan</div>
+                        <h3>McLaren 650S Le Mans</h3>
+                        <p class="card-desc">memiliki atap air scoop, pelek khusus, dan mesin V8 3.8L Twin-Turbo (641 bhp).</p>
+                        <div class="card-roi">📈 ROI +15%/tahun</div>
+                        <div class="harga">Rp 4.600.000.000</div>
+                        <button class="btn-invest" onclick="bukaForm('McLaren 650S Le Mans', 4600000000)">
+                            💰 Investasikan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- 🥇 PRODUK 7: Gold Bar Antam 100g -->
+                <!-- ============================================================ -->
+                <div class="card fade-in" data-kategori="emas">
+                     <span class="badge baru">Baru</span>
+                    <img src="ems.1.jpg" alt="Gold Bar" class="card-img">
+                    <div class="card-body">
+                        <div class="card-kategori">Emas</div>
+                        <h3>Gold Bar 100g Antam</h3>
+                        <p class="card-desc">Batangan emas Antam bersertifikat LBMA, kemurnian 999.9.</p>
+                        <div class="card-roi">📈 ROI +6%/tahun</div>
+                        <div class="harga">Rp 125.000.000</div>
+                        <button class="btn-invest" onclick="bukaForm('Gold Bar 100g Antam', 125000000)">
+                            💰 Investasikan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- 🍷 PRODUK 8: Château Lafite Rothschild 1982 -->
+                <!-- ============================================================ -->
+                <div class="card fade-in" data-kategori="koleksi">
+                    <span class="badge terbatas">Terbatas</span> <!-- Badge gradient merah-oranye -->
+                    <img src="bk.2.webp" alt="Château Lafite Rothschild 1982" class="card-img">
+                    <div class="card-body">
+                        <div class="card-kategori">Koleksi</div>
+                        <h3>Château Lafite Rothschild 1982</h3>
+                        <p class="card-desc">Anggur ini menampilkan warna ruby/purple yang gelap, dengan nuansa tembakau pirang dan bunga.</p>
+                        <div class="card-roi">📈 ROI dua digit per tahun</div>
+                        <div class="harga">Rp58.000.000 - Rp130.000.000</div>
+                        <!-- ⚠️ Harga di fungsi (39 juta) = estimasi tengah range -->
+                        <button class="btn-invest" onclick="bukaForm('Château Lafite Rothschild 1982', 39000000)">
+                            💰 Investasikan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- 🐎 PRODUK 9: Ferrari 812 Competizione -->
+                <!-- ============================================================ -->
+                <div class="card fade-in" data-kategori="kendaraan">
+                    <span class="badge hot">🔥 Hot</span>
+                    <img src="invest.2.jpg" alt="2024 Ferrari 812 Competizione (A)" class="card-img">
+                    <div class="card-body">
+                        <div class="card-kategori">Kendaraan</div>
+                        <h3>2024 Ferrari 812 Competizione (A)</h3>
+                        <p class="card-desc">versi "hardcore" dari 812 Superfast. Naturally Aspirated (tanpa turbo) 6.5-liter V12 - 65°.</p>
+                        <div class="card-roi">📈 ROI +15%/tahun</div>
+                        <div class="harga">Rp 31.500.000.000</div>
+                        <!-- ⚠️ BUG KRITIS: Nama di fungsi salah! Seharusnya '2024 Ferrari 812 Competizione (A)' -->
+                        <button class="btn-invest" onclick="bukaForm('McLaren 650S Le Mans', 31500000000)">
+                            💰 Investasikan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- ⌚ PRODUK 10: Rolex Day-Date -->
+                <!-- ============================================================ -->
+                <div class="card fade-in" data-kategori="koleksi">
+                    <span class="badge hot">🔥 Hot</span>
+                    <img src="kol.Rolex Day-Date.jpg" alt="Rolex Day-Date" class="card-img">
+                    <div class="card-body">
+                        <div class="card-kategori">Koleksi</div>
+                        <h3>Rolex Day-Date</h3>
+                        <p class="card-desc">Jam tangan mewah emas 18 karat dengan nilai apresiasi tinggi.</p>
+                        <div class="card-roi">📈 ROI +14%/tahun</div>
+                        <div class="harga">Rp 850.000.000</div>
+                        <button class="btn-invest" onclick="bukaForm('Rolex Day-Date', 850000000)">
+                            💰 Investasikan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- ☀️ PRODUK 11: Solar Farm 5MW -->
+                <!-- ============================================================ -->
+                <div class="card fade-in" data-kategori="produktif">
+                    <span class="badge baru">Baru</span>
+                    <img src="bp.1.webp" alt="Solar Farm" class="card-img">
+                    <div class="card-body">
+                        <div class="card-kategori">Bisnis Produktif</div>
+                        <h3>Solar Farm 5MW</h3>
+                        <p class="card-desc">Pembangkit listrik tenaga surya dengan kontrak 25 tahun.</p>
+                        <div class="card-roi">📈 10% hingga 20% /tahun</div>
+                        <div class="harga">Rp 60-90.000.000.000</div>
+                        <!-- ⚠️ Harga di fungsi (30M) ≠ range di teks (60-90B) → perlu klarifikasi -->
+                        <button class="btn-invest" onclick="bukaForm('Solar Farm 5MW', 30000000000)">
+                            💰 Investasikan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- 💍 PRODUK 12: Diamond Pendant 2.5ct -->
+                <!-- ============================================================ -->
+                <div class="card fade-in" data-kategori="koleksi">
+                    <span class="badge terbatas">Terbatas</span>
+                    <img src="kol.dp.1.webp" alt="Diamond Pendant" class="card-img">
+                    <div class="card-body">
+                        <div class="card-kategori">Koleksi</div>
+                        <h3>Diamond Pendant 2.5ct</h3>
+                        <p class="card-desc">Liontin berlian natural 2.5 karat dengan sertifikat GIA.</p>
+                        <div class="card-roi">📈 ROI +13%/tahun</div>
+                        <div class="harga">Rp 450.000.000</div>
+                        <button class="btn-invest" onclick="bukaForm('Diamond Pendant 2.5ct', 450000000)">
+                            💰 Investasikan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+            <!-- BARIS 92: Penutup div .grid -->
+            </div>
+
+        <!-- BARIS 93: Penutup main.content -->
+        </main>
+
+    <!-- BARIS 94: Penutup div#aplikasi -->
+    </div>
+
+    <!-- ======================================================================== -->
+    <!-- 📝 SECTION 4: MODAL FORM DATA INVESTOR -->
+    <!-- ======================================================================== -->
+
+    <!-- BARIS 95: Container modal form (default hidden) -->
+    <!-- class="modal hidden": Styling CSS + default disembunyikan -->
+    <!-- EFEK: Popup form yang muncul di tengah layar saat user klik "Investasikan" -->
+    <div id="modalForm" class="modal hidden">
+
+        <!-- BARIS 96: Overlay gelap (klik = tutup form) -->
+        <!-- onclick="tutupForm()": UX intuitif — klik luar form = batal -->
+        <!-- EFEK: Latar semi-transparan yang meredup konten belakang → fokus ke form -->
+        <div class="modal-overlay" onclick="tutupForm()"></div>
+
+        <!-- BARIS 97: Box form dengan styling -->
+        <!-- class="modal-box": Styling CSS (latar kartu, border-radius, padding) -->
+        <!-- EFEK: Kotak form rapi di tengah overlay, sudut membulat, border emas -->
+        <div class="modal-box">
+
+            <!-- BARIS 98: Tombol close (X) di pojok kanan atas -->
+            <!-- onclick="tutupForm()": Alternatif cara tutup form -->
+            <!-- EFEK: Tombol X jelas → user bisa tutup form kapan saja -->
+            <button class="modal-close" onclick="tutupForm()">✕</button>
+
+            <!-- BARIS 99-100: Judul & subtitle modal -->
+            <!-- EFEK: User langsung paham: ini form input data investor -->
+            <h3 class="modal-title">Data Investor</h3>
+            <p class="modal-subtitle">Lengkapi data diri untuk melanjutkan investasi</p>
+
+            <!-- BARIS 101: Form HTML dengan event onsubmit -->
+            <!-- onsubmit="kirimData(event)": Saat submit, panggil fungsi JS -->
+            <!-- event = object browser untuk cegah reload halaman (preventDefault) -->
+            <!-- EFEK: Form tidak reload halaman, data diproses via JS → UX mulus -->
+            <form onsubmit="kirimData(event)">
+
+                <!-- BARIS 102-105: Input Nama Lengkap -->
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <!-- type="text": Input teks biasa -->
+                    <!-- id="nama": Untuk ambil nilai via JS (document.getElementById) -->
+                    <!-- placeholder="...": Teks hint saat kosong → panduan user -->
+                    <!-- required: Validasi browser — wajib diisi sebelum submit -->
+                    <!-- EFEK: Field input dengan label jelas, validasi otomatis -->
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+                </div>
+
+                <!-- BARIS 106-109: Input Telepon -->
+                <div class="form-group">
+                    <label>Nomor Telepon</label>
+                    <!-- type="tel": Keyboard angka di HP, validasi format telepon -->
+                    <!-- EFEK: UX mobile-friendly — keyboard angka muncul otomatis -->
+                    <input type="tel" id="telepon" placeholder="08xxxxxxxxxx" required>
+                </div>
+
+                <!-- BARIS 110-113: Input Email -->
+                <div class="form-group">
+                    <label>Email</label>
+                    <!-- type="email": Validasi format email otomatis browser -->
+                    <!-- EFEK: Browser cek format email (harus ada @) sebelum submit -->
+                    <input type="email" id="email" placeholder="email@contoh.com" required>
+                </div>
+
+                <!-- BARIS 114-117: Input Alamat -->
+                <div class="form-group">
+                    <label>Alamat</label>
+                    <!-- EFEK: Field alamat untuk data pengiriman/kontak investor -->
+                    <input type="text" id="alamat" placeholder="Kota, Provinsi" required>
+                </div>
+
+                <!-- BARIS 118-121: Input Password -->
+                <div class="form-group">
+                    <label>Password</label>
+                    <!-- type="password": Karakter disembunyikan (••••••) → keamanan -->
+                    <!-- minlength="6": Validasi minimal 6 karakter → password tidak terlalu pendek -->
+                    <!-- EFEK: Input aman dengan validasi panjang minimal -->
+                    <input type="password" id="password" placeholder="Minimal 6 karakter" required minlength="6">
+                </div>
+
+                <!-- BARIS 122-124: Tombol Submit -->
+                <!-- type="submit": Trigger event onsubmit form -->
+                <!-- style="width:100%": Lebar penuh container → tombol mudah diklik di mobile -->
+                <!-- EFEK: Tombol CTA besar di bawah form → klik = kirim data & lanjut ke struk -->
+                <button type="submit" class="btn" style="width:100%; margin-top:10px;">
+                    ✅ Konfirmasi Investasi
+                </button>
+
+            <!-- BARIS 125: Penutup tag </form> -->
+            </form>
+
+        <!-- BARIS 126: Penutup div .modal-box -->
+        </div>
+
+    <!-- BARIS 127: Penutup div#modalForm -->
+    </div>
+
+    <!-- ======================================================================== -->
+    <!-- 🧾 SECTION 5: MODAL STRUK INVESTASI (RECEIPT) -->
+    <!-- ======================================================================== -->
+
+    <!-- BARIS 128: Container modal struk (default hidden) -->
+    <!-- EFEK: Popup struk yang muncul setelah form investor berhasil disubmit -->
+    <div id="modalStruk" class="modal hidden">
+
+        <!-- BARIS 129: Overlay gelap (tanpa onclick, close hanya via tombol) -->
+        <!-- EFEK: Latar gelap fokus ke struk, tapi tidak bisa tutup dengan klik luar (data penting) -->
+        <div class="modal-overlay"></div>
+
+        <!-- BARIS 130: Box struk dengan padding 0 & max-width -->
+        <!-- style="padding:0; max-width:460px": Override CSS agar struk pas seperti kertas -->
+        <!-- EFEK: Kotak struk rapi, lebar maksimal 460px → menyerupai struk fisik -->
+        <div class="modal-box" style="padding:0; max-width:460px;">
+
+            <!-- BARIS 131: Tombol close dengan z-index tinggi (di atas konten struk) -->
+            <!-- style="z-index:10": Pastikan tombol X selalu di atas, tidak tertutup elemen struk -->
+            <!-- EFEK: Tombol close selalu bisa diklik walau struk penuh konten -->
+            <button class="modal-close" onclick="tutupStruk()" style="z-index:10;">✕</button>
+
+            <!-- BARIS 132: Container desain struk/resi -->
+            <!-- id="strukCard": Untuk akses JS jika perlu manipulasi konten struk -->
+            <!-- EFEK: Desain struk dengan header, body, footer seperti bukti transaksi fisik -->
+            <div class="struk" id="strukCard">
+
+                <!-- BARIS 133: Header struk (logo + judul) -->
+                <!-- EFEK: Identitas brand di bagian atas struk → resmi & terpercaya -->
+                <div class="struk-header">
+                    <img src="logo.png" alt="Logo" onerror="this.src='https://via.placeholder.com/60x60/121828/d4af37?text=💎'">
+                    <h3>MASTRIP</h3>
+                    <p>BUKTI INVESTASI DIGITAL</p>
+                </div>
+
+                <!-- BARIS 134: Body struk (detail transaksi) -->
+                <!-- EFEK: Area utama struk berisi informasi transaksi, investor, & detail investasi -->
+                <div class="struk-body">
+
+                    <!-- BARIS 135: Section Informasi Transaksi -->
+                    <!-- class="struk-section": Styling CSS (border-bottom dashed, padding) -->
+                    <!-- EFEK: Pembagian section jelas dengan garis putus-putus seperti struk belanja -->
+                    <div class="struk-section">
+                        <div class="struk-title">Informasi Transaksi</div>
+
+                        <!-- BARIS 136-139: Baris No. Transaksi -->
+                        <div class="struk-row">
+                            <span class="struk-label">No. Transaksi</span>
+                            <!-- id="strukNo": Untuk diisi via JS dengan nomor unik -->
+                            <!-- EFEK: Nomor transaksi unik → referensi untuk tracking -->
+                            <span class="struk-value" id="strukNo">-</span>
+                        </div>
+
+                        <!-- BARIS 140-143: Baris Tanggal -->
+                        <div class="struk-row">
+                            <span class="struk-label">Tanggal</span>
+                            <!-- id="strukTanggal": Untuk diisi via JS dengan tanggal saat ini -->
+                            <!-- EFEK: Timestamp transaksi → bukti waktu investasi -->
+                            <span class="struk-value" id="strukTanggal">-</span>
+                        </div>
+
+                        <!-- BARIS 144-147: Baris Status (hardcoded "CONFIRMED") -->
+                        <div class="struk-row">
+                            <span class="struk-label">Status</span>
+                            <!-- style="color:var(--emas); font-weight:700": Warna emas & tebal untuk penekanan -->
+                            <!-- EFEK: Status "✅ CONFIRMED" emas → sinyal sukses & meyakinkan -->
+                            <span class="struk-value" style="color:var(--emas); font-weight:700;">✅ CONFIRMED</span>
+                        </div>
+                    </div>
+
+                    <!-- BARIS 148: Section Data Investor -->
+                    <div class="struk-section">
+                        <div class="struk-title">Data Investor</div>
+
+                        <!-- BARIS 149-158: Baris Nama, Telepon, Email -->
+                        <!-- class="struk-row": Flexbox label kiri, nilai kanan -->
+                        <!-- id="strukNama", dll: Untuk diisi via JS dari input form -->
+                        <!-- EFEK: Data investor tercetak rapi di struk → bukti kepemilikan -->
+                        <div class="struk-row"><span class="struk-label">Nama</span><span class="struk-value" id="strukNama">-</span></div>
+                        <div class="struk-row"><span class="struk-label">Telepon</span><span class="struk-value" id="strukTelepon">-</span></div>
+                        <div class="struk-row"><span class="struk-label">Email</span><span class="struk-value" id="strukEmail">-</span></div>
+                    </div>
+
+                    <!-- BARIS 159: Section Detail Investasi -->
+                    <div class="struk-section">
+                        <div class="struk-title">Detail Investasi</div>
+
+                        <!-- BARIS 160-165: Baris Produk & Kategori -->
+                        <div class="struk-row">
+                            <span class="struk-label">Produk</span>
+                            <!-- class="emas": Warna teks emas khusus untuk nilai penting -->
+                            <!-- id="strukProduk": Untuk diisi via JS dengan nama produk -->
+                            <!-- EFEK: Nama produk menonjol dengan warna emas → fokus visual -->
+                            <span class="struk-value emas" id="strukProduk">-</span>
+                        </div>
+                        <div class="struk-row">
+                            <span class="struk-label">Kategori</span>
+                            <!-- id="strukKategori": Untuk diisi via JS dengan kategori produk -->
+                            <span class="struk-value" id="strukKategori">-</span>
+                        </div>
+                    </div>
+
+                    <!-- BARIS 166: Footer struk (Total Investasi) -->
+                    <!-- class="struk-total": Styling CSS (latar gradien gelap, center, border-radius) -->
+                    <!-- EFEK: Box total menonjol di bawah → nilai investasi jadi fokus utama -->
+                    <div class="struk-total">
+                        <div style="font-size:12px; color:rgba(255,255,255,0.5); margin-bottom:6px;">
+                            TOTAL INVESTASI
+                        </div>
+                        <!-- id="strukTotal": Untuk diisi format Rupiah via JS -->
+                        <!-- EFEK: Angka total besar, emas, font serif → kesan premium & penting -->
+                        <span id="strukTotal">Rp 0</span>
+                    </div>
+
+                <!-- BARIS 167: Penutup div .struk-body -->
+                </div>
+
+            <!-- BARIS 168: Penutup div .struk -->
+            </div>
+
+            <!-- BARIS 169: Tombol aksi di bawah struk -->
+            <!-- class="struk-actions": Flexbox 2 tombol dengan gap -->
+            <!-- EFEK: Dua tombol aksi jelas: kembali atau cetak struk -->
+            <div class="struk-actions">
+                <!-- BARIS 170: Tombol Kembali -->
+                <!-- onclick="tutupStruk()": Tutup modal struk, kembali ke dashboard -->
+                <!-- class="btn-kembali": Styling CSS (latar transparan, teks gelap) → tombol sekunder -->
+                <!-- EFEK: Tombol sekunder untuk navigasi kembali -->
+                <button class="btn-kembali" onclick="tutupStruk()">← Kembali</button>
+                <!-- BARIS 171: Tombol Cetak (window.print() = dialog print browser) -->
+                <!-- onclick="window.print()": Memanggil fungsi native browser untuk print -->
+                <!-- class="btn-cetak": Styling CSS (latar emas, teks gelap) → tombol primer -->
+                <!-- EFEK: Tombol utama untuk cetak struk → user dapat bukti fisik -->
+                <button class="btn-cetak" onclick="window.print()">🖨️ Cetak Struk</button>
+            </div>
+
+        <!-- BARIS 172: Penutup div .modal-box -->
+        </div>
+
+    <!-- BARIS 173: Penutup div#modalStruk -->
+    </div>
+
+    <!-- ======================================================================== -->
+    <!-- 🔔 SECTION 6: TOAST NOTIFICATION -->
+    <!-- ======================================================================== -->
+
+    <!-- BARIS 174: Container notifikasi popup (default tersembunyi di bawah layar) -->
+    <!-- id="toast": Untuk manipulasi via JS (tambah class "show" untuk muncul) -->
+    <!-- class="toast": Styling CSS (posisi fixed bottom, animasi slide-up) -->
+    <!-- EFEK: Notifikasi kecil muncul dari bawah → feedback sukses/error tanpa ganggu layout -->
+    <div id="toast" class="toast"></div>
+
+    <!-- ======================================================================== -->
+    <!-- ⚙️ SECTION 7: JAVASCRIPT EKSTERNAL -->
+    <!-- ======================================================================== -->
+
+    <!-- BARIS 175: Load file JS eksternal "baru.js" -->
+    <!-- src="baru.js": Path file JavaScript (harus satu folder dengan HTML) -->
+    <!-- Script akan dieksekusi setelah HTML selesai diparsing -->
+    <!-- EFEK: Semua fungsi interaktif (buka menu, filter produk, submit form, dll) siap digunakan -->
+    <script src="baru.js"></script>
+
+<!-- BARIS 176: Penutup tag </body> -->
+</body>
+
+<!-- BARIS 177: Penutup tag </html> -->
+</html>

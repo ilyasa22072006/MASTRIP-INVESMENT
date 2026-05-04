@@ -1,0 +1,1158 @@
+/* =========================================
+    CSS UTAMA - MASTRIP INVESTMENT
+    Deskripsi: Stylesheet lengkap untuk tampilan web & cetaknya
+    Format: 1 properti per baris, indentasi 2 spasi, komentar terstruktur
+   ========================================= */
+
+/* ========== 1. VARIABEL GLOBAL ========== */
+:root {
+  /* Warna dasar latar belakang */
+  --hitam: #0a0e17;
+  /* Warna latar kartu & panel */
+  --card: #121828;
+  /* Warna aksen utama (emas) */
+  --emas: #d4af37;
+  /* Warna teks utama */
+  --putih: #ffffff;
+  /* Warna teks sekunder (putih transparan 70%) */
+  --abu: rgba(255, 255, 255, 0.7);
+  /* Warna indikator positif/hijau */
+  --hijau: #10b981;
+}
+
+/* ========== 2. RESET & DASAR ========== */
+/* Target semua elemen HTML */
+* {
+  /* Hilangkan margin bawaan browser */
+  margin: 0;
+  /* Hilangkan padding bawaan browser */
+  padding: 0;
+  /* Hitung lebar/tinggi termasuk padding & border */
+  box-sizing: border-box;
+}
+
+/* Container utama halaman */
+body {
+  /* Gunakan font Poppins, fallback ke sans-serif */
+  font-family: 'Poppins', sans-serif;
+  /* Terapkan warna latar dari variabel */
+  background: var(--hitam);
+  /* Terapkan warna teks dari variabel */
+  color: var(--putih);
+  /* Atur jarak antar baris teks agar lega */
+  line-height: 1.6;
+}
+
+/* ========== 3. ANIMASI ========== */
+/* Definisi animasi muncul (fade + slide up) */
+@keyframes muncul {
+  /* Kondisi awal: transparan & turun 10px */
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  /* Kondisi akhir: terlihat jelas & posisi normal */
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Definisi animasi berdenyut (loading) */
+@keyframes berdenyut {
+  /* Awal & akhir: opacity penuh */
+  0%,
+  100% {
+    opacity: 1;
+  }
+  /* Tengah: opacity berkurang untuk efek kedip */
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* ========== 4. KELAS UTILITAS ========== */
+/* Kelas untuk menyembunyikan elemen sepenuhnya */
+.hidden {
+  display: none !important;
+}
+
+/* Kelas untuk memicu animasi muncul */
+.fade-in {
+  animation: muncul 0.4s ease;
+}
+
+/* ========== 5. LAYAR PEMBUKA (SPLASH) ========== */
+/* Container splash screen */
+.splash {
+  /* Posisi tetap di viewport */
+  position: fixed;
+  /* Penuhi seluruh layar (top/right/bottom/left: 0) */
+  inset: 0;
+  /* Latar warna gelap utama */
+  background: var(--hitam);
+  /* Aktifkan flexbox */
+  display: flex;
+  /* Susun child secara vertikal */
+  flex-direction: column;
+  /* Pusatkan secara horizontal */
+  align-items: center;
+  /* Pusatkan secara vertikal */
+  justify-content: center;
+  /* Pastikan di lapisan paling atas */
+  z-index: 999;
+  /* Transisi halus saat opacity berubah */
+  transition: opacity 0.5s ease;
+}
+
+/* Logo di splash screen */
+.splash img {
+  /* Lebar logo */
+  width: 150px;
+  /* Jarak bawah dari judul */
+  margin-bottom: 20px;
+  /* Jalankan animasi berdenyut selamanya */
+  animation: berdenyut 2s infinite;
+}
+
+/* Judul di splash screen */
+.splash h1 {
+  /* Warna teks emas */
+  color: var(--emas);
+  /* Ukuran font */
+  font-size: 32px;
+  /* Jarak antar huruf */
+  letter-spacing: 4px;
+  /* Jarak bawah */
+  margin-bottom: 30px;
+  /* Gunakan font serif elegan */
+  font-family: 'Playfair Display', serif;
+}
+
+/* ========== 6. PROGRESS BAR ========== */
+/* Track progress bar */
+.bar {
+  /* Lebar track */
+  width: 120px;
+  /* Tinggi track */
+  height: 4px;
+  /* Latar transparan putih */
+  background: rgba(255, 255, 255, 0.1);
+  /* Sudut melengkung */
+  border-radius: 2px;
+  /* Potong isi yang keluar radius */
+  overflow: hidden;
+}
+
+/* Pengisi progress bar */
+.bar-fill {
+  /* Tinggi mengikuti parent */
+  height: 100%;
+  /* Lebar awal 0% (diubah JS) */
+  width: 0%;
+  /* Warna pengisi emas */
+  background: var(--emas);
+  /* Transisi perubahan lebar agar halus */
+  transition: width 0.1s;
+}
+
+/* ========== 7. HALAMAN DEPAN (LANDING) ========== */
+/* Container hero section */
+.landing {
+  /* Minimal setinggi layar */
+  min-height: 100vh;
+  /* Aktifkan flexbox */
+  display: flex;
+  /* Susun vertikal */
+  flex-direction: column;
+  /* Pusat horizontal */
+  align-items: center;
+  /* Pusat vertikal */
+  justify-content: center;
+  /* Padding dalam */
+  padding: 20px;
+  /* Ratakan teks ke tengah */
+  text-align: center;
+  /* Latar gradasi membulat dari bawah */
+  background: radial-gradient(ellipse at bottom, #1a233a 0%, var(--hitam) 70%);
+}
+
+/* Logo di landing */
+.landing img {
+  /* Lebar logo */
+  width: 80px;
+  /* Jarak bawah */
+  margin-bottom: 25px;
+  /* Efek cahaya di belakang logo */
+  filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3));
+}
+
+/* Judul utama landing */
+.landing h1 {
+  /* Font serif */
+  font-family: 'Playfair Display', serif;
+  /* Warna emas */
+  color: var(--emas);
+  /* Ukuran besar */
+  font-size: 56px;
+  /* Margin atas-bawah */
+  margin: 10px 0 15px;
+  /* Jarak huruf renggang */
+  letter-spacing: 4px;
+  /* Tebal font */
+  font-weight: 700;
+  /* Bayangan cahaya teks */
+  text-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+}
+
+/* Deskripsi landing */
+.landing p {
+  /* Warna abu transparan */
+  color: var(--abu);
+  /* Batas lebar maksimal */
+  max-width: 500px;
+  /* Jarak bawah */
+  margin-bottom: 45px;
+  /* Ukuran font */
+  font-size: 16px;
+  /* Jarak baris */
+  line-height: 1.7;
+}
+
+/* ========== 8. STATISTIK ========== */
+/* Container statistik */
+.stats {
+  /* Aktifkan flexbox */
+  display: flex;
+  /* Jarak antar box */
+  gap: 20px;
+  /* Margin vertikal */
+  margin: 30px 0 50px;
+  /* Izinkan turun baris */
+  flex-wrap: wrap;
+  /* Pusatkan container */
+  justify-content: center;
+}
+
+/* Box statistik individual */
+.stat {
+  /* Latar semi-transparan */
+  background: rgba(18, 24, 40, 0.9);
+  /* Padding dalam */
+  padding: 25px 35px;
+  /* Sudut melengkung */
+  border-radius: 12px;
+  /* Border tipis emas transparan */
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  /* Lebar minimal */
+  min-width: 140px;
+  /* Efek kaca buram */
+  backdrop-filter: blur(10px);
+  /* Persiapan animasi hover */
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+/* State hover box statistik */
+.stat:hover {
+  /* Geser ke atas sedikit */
+  transform: translateY(-3px);
+  /* Border berubah jadi emas solid */
+  border-color: var(--emas);
+}
+
+/* Angka statistik */
+.stat strong {
+  /* Warna emas */
+  color: var(--emas);
+  /* Ukuran font */
+  font-size: 24px;
+  /* Jadikan block agar rapi */
+  display: block;
+  /* Tebal font */
+  font-weight: 700;
+  /* Jarak bawah */
+  margin-bottom: 5px;
+}
+
+/* Label statistik */
+.stat span {
+  /* Ukuran kecil */
+  font-size: 12px;
+  /* Warna abu */
+  color: var(--abu);
+  /* Paksa huruf kapital */
+  text-transform: uppercase;
+  /* Jarak huruf */
+  letter-spacing: 1px;
+}
+
+/* ========== 9. TOMBOL & NAVIGASI ========== */
+/* Tombol utama (CTA) */
+.btn {
+  /* Latar gradasi krem ke emas */
+  background: linear-gradient(135deg, #f5e6ca 0%, var(--emas) 100%);
+  /* Warna teks gelap */
+  color: #1a1a2e;
+  /* Tanpa border */
+  border: none;
+  /* Padding besar */
+  padding: 16px 50px;
+  /* Sudut melengkung */
+  border-radius: 12px;
+  /* Tebal font */
+  font-weight: 700;
+  /* Ukuran font */
+  font-size: 16px;
+  /* Kursor telunjuk */
+  cursor: pointer;
+  /* Transisi semua properti */
+  transition: all 0.3s ease;
+  /* Bayangan emas */
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35);
+  /* Jarak huruf rapat */
+  letter-spacing: 0.5px;
+}
+
+/* Hover tombol */
+.btn:hover {
+  /* Naik sedikit */
+  transform: translateY(-3px);
+  /* Bayangan membesar */
+  box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5);
+}
+
+/* Aktif tombol (diklik) */
+.btn:active {
+  /* Turun sedikit */
+  transform: translateY(-1px);
+}
+
+/* Bilah navigasi atas */
+.navbar {
+  /* Menempel saat scroll */
+  position: sticky;
+  /* Posisi tempel di 0 */
+  top: 0;
+  /* Latar semi-transparan gelap */
+  background: rgba(10, 14, 23, 0.95);
+  /* Padding dalam */
+  padding: 12px 20px;
+  /* Aktifkan flexbox */
+  display: flex;
+  /* Pisahkan brand & menu */
+  justify-content: space-between;
+  /* Ratakan tengah vertikal */
+  align-items: center;
+  /* Garis pembatas bawah */
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  /* Di atas konten utama */
+  z-index: 100;
+  /* Efek kaca buram */
+  backdrop-filter: blur(10px);
+}
+
+/* Container brand/logo navbar */
+.brand {
+  /* Aktifkan flexbox */
+  display: flex;
+  /* Ratakan tengah vertikal */
+  align-items: center;
+  /* Jarak logo & teks */
+  gap: 10px;
+  /* Bisa diklik */
+  cursor: pointer;
+}
+
+/* Gambar brand navbar */
+.brand img {
+  width: 35px;
+}
+
+/* Teks brand navbar */
+.brand span {
+  /* Warna emas */
+  color: var(--emas);
+  /* Tebal font */
+  font-weight: 700;
+  /* Ukuran font */
+  font-size: 18px;
+  /* Font serif */
+  font-family: 'Playfair Display', serif;
+}
+
+/* Tombol hamburger */
+.menu-btn {
+  /* Latar transparan */
+  background: none;
+  /* Border tipis emas */
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  /* Warna teks emas */
+  color: var(--emas);
+  /* Lebar & tinggi */
+  width: 40px;
+  height: 40px;
+  /* Sudut melengkung */
+  border-radius: 10px;
+  /* Kursor telunjuk */
+  cursor: pointer;
+  /* Ukuran font */
+  font-size: 18px;
+  /* Transisi perubahan */
+  transition: all 0.2s;
+}
+
+/* Hover tombol hamburger */
+.menu-btn:hover {
+  /* Latar emas transparan tipis */
+  background: rgba(212, 175, 55, 0.1);
+}
+
+/* ========== 10. MENU SAMPING (SIDEBAR) ========== */
+/* Overlay gelap di belakang menu */
+.menu-overlay {
+  /* Posisi tetap penuh layar */
+  position: fixed;
+  inset: 0;
+  /* Latar hitam transparan */
+  background: rgba(0, 0, 0, 0.6);
+  /* Awal transparan */
+  opacity: 0;
+  /* Nonaktifkan interaksi saat transparan */
+  pointer-events: none;
+  /* Transisi opacity */
+  transition: opacity 0.3s;
+  /* Di bawah menu sidebar */
+  z-index: 199;
+}
+
+/* Overlay saat menu aktif */
+.menu-overlay.active {
+  /* Terlihat jelas */
+  opacity: 1;
+  /* Aktifkan interaksi (klik untuk tutup) */
+  pointer-events: auto;
+}
+
+/* Panel menu sidebar */
+.menu {
+  /* Posisi tetap */
+  position: fixed;
+  /* Nempel di atas */
+  top: 0;
+  /* Awalnya di luar layar kanan */
+  right: -260px;
+  /* Lebar panel */
+  width: 260px;
+  /* Tinggi penuh viewport */
+  height: 100vh;
+  /* Latar warna kartu */
+  background: var(--card);
+  /* Border kiri emas transparan */
+  border-left: 1px solid rgba(212, 175, 55, 0.2);
+  /* Transisi geser horizontal */
+  transition: right 0.3s ease;
+  /* Di atas overlay */
+  z-index: 200;
+  /* Padding dalam */
+  padding: 20px;
+}
+
+/* Menu saat aktif (masuk layar) */
+.menu.active {
+  right: 0;
+}
+
+/* Header menu */
+.menu-header {
+  /* Aktifkan flexbox */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Margin bawah */
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  /* Garis pembatas */
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* Teks header menu */
+.menu-header strong {
+  color: var(--emas);
+  font-family: 'Playfair Display', serif;
+}
+
+/* Tombol tutup menu */
+.menu-header button {
+  /* Latar transparan */
+  background: none;
+  border: none;
+  color: var(--abu);
+  /* Kursor telunjuk */
+  cursor: pointer;
+  font-size: 20px;
+  transition: color 0.2s;
+}
+
+/* Hover tombol tutup */
+.menu-header button:hover {
+  color: var(--emas);
+}
+
+/* Item menu navigasi */
+.menu-item {
+  /* Padding & margin */
+  padding: 12px 15px;
+  margin: 5px 0;
+  border-radius: 8px;
+  /* Kursor telunjuk */
+  cursor: pointer;
+  /* Aktifkan flexbox */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* Warna teks abu */
+  color: var(--abu);
+  transition: all 0.2s;
+}
+
+/* Hover & active item menu */
+.menu-item:hover,
+.menu-item.active {
+  /* Latar emas transparan */
+  background: rgba(212, 175, 55, 0.15);
+  /* Warna teks emas */
+  color: var(--emas);
+}
+
+/* ========== 11. KONTEN & PRODUK ========== */
+/* Wrapper konten utama */
+.content {
+  /* Padding dalam */
+  padding: 20px;
+  /* Batas lebar maksimal */
+  max-width: 1200px;
+  /* Pusatkan horizontal */
+  margin: 0 auto;
+}
+
+/* Header section produk */
+.page-header {
+  /* Aktifkan flexbox */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Margin & padding bawah */
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  /* Garis pembatas */
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* Judul header */
+.page-header h2 {
+  color: var(--emas);
+  font-size: 24px;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Subjudul/header info */
+.page-header span {
+  color: var(--abu);
+  font-size: 14px;
+}
+
+/* Container grid produk */
+.grid {
+  /* Aktifkan grid layout */
+  display: grid;
+  /* Kolom otomatis, minimal 280px */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  /* Jarak antar kartu */
+  gap: 20px;
+}
+
+/* Kartu produk dasar */
+.card {
+  /* Latar warna kartu */
+  background: var(--card);
+  /* Sudut melengkung */
+  border-radius: 16px;
+  /* Potong gambar keluar radius */
+  overflow: hidden;
+  /* Border tipis transparan */
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  /* Persiapan animasi hover */
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+/* Hover kartu */
+.card:hover {
+  /* Naik sedikit */
+  transform: translateY(-5px);
+  /* Border berubah emas */
+  border-color: var(--emas);
+  /* Bayangan membesar */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Gambar kartu */
+.card-img {
+  /* Lebar penuh */
+  width: 100%;
+  height: 180px;
+  /* Potong gambar tanpa gepeng */
+  object-fit: cover;
+}
+
+/* Body kartu */
+.card-body {
+  padding: 18px;
+}
+
+/* Badge status dasar */
+.badge {
+  /* Tampilan inline-block */
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  /* Ukuran & tebal font */
+  font-size: 10px;
+  font-weight: 700;
+  /* Kapitalisasi */
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* Varian badge */
+.badge.baru {
+  background: var(--hijau);
+  color: white;
+}
+
+.badge.hot {
+  background: linear-gradient(135deg, var(--emas), #f5e6ca);
+  color: #1a1a2e;
+}
+
+.badge.terbatas {
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  color: white;
+}
+
+/* Elemen dalam kartu */
+.card-kategori {
+  font-size: 12px;
+  color: var(--abu);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  letter-spacing: 0.5px;
+}
+
+.card h3 {
+  font-size: 17px;
+  margin: 5px 0;
+  font-weight: 600;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: var(--abu);
+  margin: 10px 0;
+  line-height: 1.5;
+}
+
+.card-roi {
+  color: var(--hijau);
+  font-weight: 700;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.harga {
+  color: var(--emas);
+  font-size: 20px;
+  font-weight: 700;
+  margin: 15px 0;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Tombol investasi dalam kartu */
+.btn-invest {
+  width: 100%;
+  background: var(--emas);
+  color: #1a1a2e;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+/* Hover tombol investasi */
+.btn-invest:hover {
+  transform: translateY(-2px);
+}
+
+/* ========== 12. MODAL & FORMULIR ========== */
+/* Container modal popup */
+.modal {
+  /* Posisi tetap penuh layar */
+  position: fixed;
+  inset: 0;
+  /* Pusatkan konten */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Di atas elemen lain */
+  z-index: 500;
+  padding: 20px;
+}
+
+/* Latar gelap modal */
+.modal-overlay {
+  /* Posisi absolut penuh */
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* Kotak konten modal */
+.modal-box {
+  /* Posisi relatif untuk anak */
+  position: relative;
+  background: var(--card);
+  padding: 30px;
+  /* Sudut melengkung & lebar */
+  border-radius: 20px;
+  width: 100%;
+  max-width: 450px;
+  /* Border emas transparan */
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  /* Animasi muncul */
+  animation: muncul 0.3s ease;
+}
+
+/* Tombol tutup modal */
+.modal-close {
+  /* Posisi absolut kanan atas */
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  /* Latar transparan */
+  background: none;
+  border: none;
+  color: var(--abu);
+  /* Ukuran & kursor */
+  font-size: 24px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+/* Hover tutup modal */
+.modal-close:hover {
+  color: var(--emas);
+}
+
+/* Elemen teks modal */
+.modal-title {
+  color: var(--emas);
+  font-size: 22px;
+  margin-bottom: 5px;
+  font-family: 'Playfair Display', serif;
+}
+
+.modal-subtitle {
+  color: var(--abu);
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+/* Group form */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--abu);
+}
+
+/* Input form */
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+/* State fokus input */
+.form-group input:focus {
+  /* Hilangkan outline biru default */
+  outline: none;
+  /* Border berubah emas */
+  border-color: var(--emas);
+}
+
+/* ========== 13. STRUK DIGITAL (WEB) ========== */
+/* Container struk */
+.struk {
+  background: white;
+  color: #1a1a2e;
+  border-radius: 16px;
+  overflow: hidden;
+  max-width: 420px;
+  width: 100%;
+}
+
+/* Header struk */
+.struk-header {
+  background: linear-gradient(135deg, #0a0e17, #16213e);
+  padding: 25px;
+  text-align: center;
+  border-bottom: 3px solid var(--emas);
+}
+
+/* Logo struk */
+.struk-header img {
+  width: 60px;
+  margin-bottom: 10px;
+}
+
+/* Judul struk */
+.struk-header h3 {
+  color: var(--emas);
+  font-size: 24px;
+  letter-spacing: 3px;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Subjudul struk */
+.struk-header p {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+/* Body struk */
+.struk-body {
+  padding: 25px;
+}
+
+/* Section struk */
+.struk-section {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed #ddd;
+}
+
+/* Hapus border section terakhir */
+.struk-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Label section */
+.struk-title {
+  font-size: 11px;
+  color: var(--emas);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+/* Baris data struk */
+.struk-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+/* Label baris */
+.struk-label {
+  color: #666;
+}
+
+/* Nilai baris */
+.struk-value {
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Nilai emas varian */
+.struk-value.emas {
+  color: #b8942e;
+}
+
+/* Box total */
+.struk-total {
+  background: linear-gradient(135deg, #0a0e17, #16213e);
+  padding: 18px;
+  text-align: center;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+/* Angka total */
+.struk-total span {
+  color: var(--emas);
+  font-size: 26px;
+  font-weight: 700;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Container tombol aksi */
+.struk-actions {
+  display: flex;
+  gap: 10px;
+  padding: 20px;
+}
+
+/* Tombol aksi */
+.struk-actions button {
+  flex: 1;
+  padding: 13px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+/* Hover tombol aksi */
+.struk-actions button:hover {
+  transform: translateY(-2px);
+}
+
+/* Tombol cetak */
+.btn-cetak {
+  background: var(--emas);
+  color: #1a1a2e;
+}
+
+/* Tombol kembali */
+.btn-kembali {
+  background: rgba(0, 0, 0, 0.1);
+  color: #1a1a2e;
+}
+
+/* ========== 14. NOTIFIKASI (TOAST) ========== */
+/* Container notifikasi */
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--card);
+  padding: 14px 28px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  transition: transform 0.3s;
+  z-index: 600;
+  font-size: 14px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* State tampil toast */
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ========== 15. RESPONSIF (MOBILE) ========== */
+@media (max-width: 600px) {
+  .landing h1 {
+    font-size: 42px;
+  }
+  .landing p {
+    font-size: 14px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .stats {
+    flex-direction: column;
+    align-items: center;
+  }
+  .stat {
+    width: 100%;
+    max-width: 280px;
+  }
+  .menu {
+    width: 240px;
+  }
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+/* ========== 16. MODE CETAK (PRINT) ========== */
+/* Atur margin & ukuran kertas fisik */
+@page {
+  /* Jarak aman dari tepi kertas */
+  margin: 10mm;
+  /* Target ukuran kertas */
+  size: A4;
+}
+
+@media print {
+  /* Reset dasar halaman cetak */
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+    height: 100%;
+    background: #fff !important;
+    overflow: hidden !important;
+  }
+
+  /* Sembunyikan seluruh elemen web */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* Tampilkan hanya struk & isinya */
+  .struk,
+  .struk * {
+    visibility: visible !important;
+  }
+
+  /* PENGATURAN POSISI & TENGAH KERTAS */
+  .struk {
+    /* Lepas dari aliran dokumen */
+    position: fixed !important;
+    /* Titik awal pojok kiri atas */
+    top: 0 !important;
+    left: 0 !important;
+    /* Isi penuh area cetak */
+    width: 100% !important;
+    height: 100% !important;
+    /* Aktifkan flexbox untuk penengahan */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    /* Susun vertikal */
+    flex-direction: column !important;
+    /* KECILKAN STRUK agar pasti muat 1 halaman */
+    transform: scale(0.82) !important;
+    /* Titik pusat pengecilan di tengah */
+    transform-origin: center center !important;
+    /* Styling bersih untuk kertas */
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 9999 !important;
+  }
+
+  /* Wrapper konten struk */
+  .struk-body {
+    padding: 20px !important;
+    width: 100%;
+    max-width: 200mm;
+  }
+
+  /* HEADER STRUK CETAK */
+  .struk-header {
+    background: #f8f9fa !important;
+    border-bottom: 2px solid #000 !important;
+    padding: 15px !important;
+    text-align: center !important;
+    margin-bottom: 15px !important;
+  }
+
+  .struk-header img {
+    width: 50px !important;
+    filter: grayscale(100%) contrast(1.2) !important;
+    margin-bottom: 5px !important;
+  }
+
+  .struk-header h3 {
+    color: #000 !important;
+    font-size: 18px !important;
+    font-family: Arial, sans-serif !important;
+    letter-spacing: 2px !important;
+    margin: 0 !important;
+  }
+
+  .struk-header p {
+    color: #666 !important;
+    font-size: 10px !important;
+    margin: 2px 0 0 !important;
+  }
+
+  /* BODY & SECTION CETAK */
+  .struk-section {
+    margin-bottom: 15px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px dashed #999 !important;
+  }
+
+  .struk-section:last-child {
+    border-bottom: none !important;
+  }
+
+  .struk-title {
+    color: #333 !important;
+    font-size: 11px !important;
+    font-weight: bold !important;
+    text-transform: uppercase !important;
+    margin-bottom: 8px !important;
+  }
+
+  /* BARIS DATA CETAK */
+  .struk-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    margin: 4px 0 !important;
+    font-size: 12px !important;
+    color: #000 !important;
+  }
+
+  .struk-label {
+    color: #555 !important;
+  }
+
+  .struk-value,
+  .struk-value.emas {
+    color: #000 !important;
+    font-weight: 600 !important;
+    text-align: right !important;
+  }
+
+  /* BOX TOTAL CETAK */
+  .struk-total {
+    background: #f0f0f0 !important;
+    padding: 15px !important;
+    margin-top: 10px !important;
+    border-radius: 0 !important;
+    text-align: center !important;
+    border: 1px solid #ccc !important;
+  }
+
+  .struk-total span {
+    color: #000 !important;
+    font-size: 20px !important;
+    font-weight: bold !important;
+    display: block !important;
+  }
+
+  /* HILANGKAN TOMBOL SAAT CETAK */
+  .struk-actions {
+    display: none !important;
+  }
+}
